@@ -48,6 +48,7 @@
   ],
   "theme": "@eeacms/volto-marine-policy",
   "resolutions": {
+    "@eeacms/volto-block-style": "10.0.0",
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "d3-array": "^2.12.1",
