@@ -2,7 +2,7 @@
   "name": "marine-frontend",
   "description": "A Volto-powered Plone frontend",
   "license": "MIT",
-  "version": "3.26.0",
+  "version": "3.28.0",
   "scripts": {
     "start": "razzle start",
     "analyze": "webpack-bundle-analyzer -p $PORT -h 0.0.0.0 ./build/public/stats.json",
@@ -35,7 +35,7 @@
     "stylelint:overrides": "stylelint 'theme/**/*.overrides' 'src/**/*.overrides' --allow-empty-input",
     "stylelint:fix": "yarn stylelint --fix && yarn stylelint:overrides --fix",
     "test": "razzle test --env=jsdom",
-    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "typecheck": "tsc --project jsconfig.json --noEmit",
     "upgrade-volto": "yarn upgrade @plone/volto; cp node_modules/@plone/volto/yarn.lock yarn.lock; yarn install",
     "release": "release-it",
     "release-major-beta": "release-it major --preRelease=beta",
@@ -48,6 +48,9 @@
   ],
   "theme": "@eeacms/volto-marine-policy",
   "resolutions": {
+    "@eeacms/volto-block-style": "10.0.0",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
     "d3-array": "^2.12.1",
     "react-error-overlay": "6.0.9",
     "eslint-plugin-jsx-a11y": "6.7.1",
@@ -83,41 +86,41 @@
     "@dnd-kit/core": "6.0.8",
     "@dnd-kit/sortable": "7.0.2",
     "@dnd-kit/utilities": "3.2.2",
-    "@eeacms/volto-block-data-figure": "9.0.2",
-    "@eeacms/volto-block-toc": "9.0.1",
-    "@eeacms/volto-citation": "2.0.1",
-    "@eeacms/volto-context-navigation": "1.0.0",
-    "@eeacms/volto-datablocks": "9.0.2",
-    "@eeacms/volto-datahub": "4.0.0",
-    "@eeacms/volto-editing-progress": "3.0.1",
-    "@eeacms/volto-eea-chatbot": "4.1.3",
-    "@eeacms/volto-eea-design-system": "1.61.5",
-    "@eeacms/volto-eea-kitkat": "33.2.0",
-    "@eeacms/volto-eea-map": "6.0.2",
+    "@eeacms/volto-block-data-figure": "10.0.0",
+    "@eeacms/volto-block-toc": "10.0.0",
+    "@eeacms/volto-citation": "3.0.0",
+    "@eeacms/volto-context-navigation": "github:eea/volto-context-navigation#develop",
+    "@eeacms/volto-datablocks": "10.0.0",
+    "@eeacms/volto-datahub": "5.0.0",
+    "@eeacms/volto-editing-progress": "4.0.0",
+    "@eeacms/volto-eea-chatbot": "5.0.0",
+    "@eeacms/volto-eea-design-system": "1.70.0",
+    "@eeacms/volto-eea-kitkat": "35.0.0",
+    "@eeacms/volto-eea-map": "7.0.0",
     "@eeacms/volto-eea-slate-glossary": "2.0.0",
-    "@eeacms/volto-eea-website-theme": "4.5.2",
+    "@eeacms/volto-eea-website-theme": "5.0.7",
     "@eeacms/volto-elastic-csv-widget": "3.0.0",
-    "@eeacms/volto-embed": "11.0.6",
-    "@eeacms/volto-embed-content": "1.0.2",
-    "@eeacms/volto-embed-static-content": "1.0.4",
-    "@eeacms/volto-globalsearch": "4.1.1",
+    "@eeacms/volto-embed": "12.0.0",
+    "@eeacms/volto-embed-content": "2.0.0",
+    "@eeacms/volto-embed-static-content": "2.0.0",
+    "@eeacms/volto-globalsearch": "5.0.0",
     "@eeacms/volto-marine-policy": "github:eea/volto-marine-policy#develop",
-    "@eeacms/volto-object-widget": "9.1.1",
+    "@eeacms/volto-object-widget": "10.0.0",
     "@eeacms/volto-openlayers-map": "2.0.1",
-    "@eeacms/volto-plotlycharts": "14.0.7",
+    "@eeacms/volto-plotlycharts": "15.0.0",
     "@eeacms/volto-prefixpath": "2.0.8",
-    "@eeacms/volto-quote-block": "4.0.1",
-    "@eeacms/volto-redmine-helpdesk": "2.0.2",
-    "@eeacms/volto-searchlib": "5.0.0",
+    "@eeacms/volto-quote-block": "5.0.0",
+    "@eeacms/volto-redmine-helpdesk": "3.0.0",
+    "@eeacms/volto-searchlib": "8.0.0",
     "@eeacms/volto-slate-dataentity": "5.0.1",
-    "@eeacms/volto-tableau": "9.0.4",
+    "@eeacms/volto-tableau": "10.0.0",
     "@eeacms/volto-visualization-utils": "2.0.0",
-    "@eeacms/volto-workflow-progress": "6.0.1",
+    "@eeacms/volto-workflow-progress": "7.0.0",
     "@loadable/component": "5.14.1",
     "@loadable/server": "5.14.0",
     "@plone-collective/volto-authomatic": "2.0.1",
     "@plone/scripts": "^3.6.0",
-    "@plone/volto": "18.32.4",
+    "@plone/volto": "18.36.0",
     "@redux-devtools/extension": "^3.3.0",
     "classnames": "2.5.1",
     "connected-react-router": "6.8.0",
@@ -363,9 +366,11 @@
       "^.+\\.(svg)$": "./node_modules/@plone/volto/jest-svgsystem-transform.js"
     },
     "transformIgnorePatterns": [
-      "/node_modules/(?!@plone/volto).+\\.js$"
+      "/node_modules/(?!@plone/volto|@eeacms).+\\.js$"
     ],
     "moduleNameMapper": {
+      "\\.(css|less|scss|sass)$": "identity-obj-proxy",
+      "@plone/registry$": "<rootDir>/node_modules/@plone/registry/dist/index.cjs",
       "@plone/volto/cypress/(.*)$": "<rootDir>/node_modules/@plone/volto/cypress/$1",
       "@plone/volto/addon-registry": "<rootDir>/node_modules/@plone/registry/addon-registry",
       "@plone/registry/addon-registry": "<rootDir>/node_modules/@plone/registry/addon-registry",
@@ -375,8 +380,10 @@
       "@package/(.*)$": "<rootDir>/src/$1",
       "@root/(.*)$": "<rootDir>/src/$1",
       "~/(.*)$": "<rootDir>/src/$1",
-      "\\.(css|less|scss|sass)$": "identity-obj-proxy",
-      "@plone/volto-slate/(.*)$": "<rootDir>/node_modules/@plone/volto-slate/src/$1"
+      "@plone/volto-slate/(.*)$": "<rootDir>/node_modules/@plone/volto-slate/src/$1",
+      "@eeacms/search/(.*)$": "<rootDir>/node_modules/@eeacms/volto-searchlib/searchlib/$1",
+      "@eeacms/search$": "<rootDir>/node_modules/@eeacms/volto-searchlib/searchlib",
+      "@eeacms/([^/]+)/(.*)$": "<rootDir>/node_modules/@eeacms/$1/src/$2"
     },
     "coverageThreshold": {
       "global": {
@@ -391,7 +398,10 @@
       "@plone/volto/test-setup-config.jsx"
     ],
     "globals": {
-      "__DEV__": true
+      "__DEV__": true,
+      "ts-jest": {
+        "tsconfig": "jsconfig.json"
+      }
     }
   },
   "prettier": {
