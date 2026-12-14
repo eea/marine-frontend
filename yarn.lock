@@ -3536,20 +3536,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@eeacms/volto-eea-website-theme@npm:*":
-  version: 4.3.0
-  resolution: "@eeacms/volto-eea-website-theme@npm:4.3.0"
-  dependencies:
-    "@eeacms/volto-anchors": "*"
-    "@eeacms/volto-block-style": "*"
-    "@eeacms/volto-block-toc": "*"
-    "@eeacms/volto-eea-design-system": "*"
-    "@eeacms/volto-group-block": "*"
-    volto-subsites: "*"
-  checksum: 1463a2df2688827fb6b585230098ee4d66fd57c085f36e8d100d71bd9b201087f14cdb98f90a188e63ef6e01b87f50a991daf2d32edb1ccab7714ea743fe4477
-  languageName: node
-  linkType: hard
-
 "@eeacms/volto-eea-website-theme@npm:5.0.7":
   version: 5.0.7
   resolution: "@eeacms/volto-eea-website-theme@npm:5.0.7"
@@ -3635,7 +3621,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@eeacms/volto-globalsearch@npm:*, @eeacms/volto-globalsearch@npm:^2.0.0":
+"@eeacms/volto-globalsearch@npm:*":
   version: 2.1.2
   resolution: "@eeacms/volto-globalsearch@npm:2.1.2"
   dependencies:
@@ -3645,7 +3631,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@eeacms/volto-globalsearch@npm:5.0.0":
+"@eeacms/volto-globalsearch@npm:5.0.0, @eeacms/volto-globalsearch@npm:^5.0.0":
   version: 5.0.0
   resolution: "@eeacms/volto-globalsearch@npm:5.0.0"
   dependencies:
@@ -3719,15 +3705,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@eeacms/volto-marine-policy@npm:3.0.10":
-  version: 3.0.10
-  resolution: "@eeacms/volto-marine-policy@npm:3.0.10"
+"@eeacms/volto-marine-policy@npm:3.1.0":
+  version: 3.1.0
+  resolution: "@eeacms/volto-marine-policy@npm:3.1.0"
   dependencies:
     "@eeacms/volto-block-style": 10.0.0
     "@eeacms/volto-eea-design-system": "*"
-    "@eeacms/volto-eea-website-theme": "*"
+    "@eeacms/volto-eea-website-theme": 5.0.7
     "@eeacms/volto-embed": "*"
-    "@eeacms/volto-globalsearch": ^2.0.0
+    "@eeacms/volto-globalsearch": ^5.0.0
     "@eeacms/volto-metadata-block": "*"
     "@eeacms/volto-openlayers-map": 2.0.1
     "@eeacms/volto-workflow-progress": "*"
@@ -3741,7 +3727,7 @@ __metadata:
     react-plotly.js: 2.6.0
     react-slick: ^0.24.0
     slick-carousel: ^1.8.1
-  checksum: cc6133342b6cbeab4ab1fc51142c5b933d991e3e64eb62160f08c4e7235e88180291e1d660a2f2267bd8901248ee509dda1fa59c6facb7a7f333642f4c76f93f
+  checksum: 27ac57e871a99403bb088903a2e295f4be833178c561279a679dca3dd1096f3eb7ddd0419382a5339146f36a794e0896cfe3d6839912b147064bbe9ada307ebc
   languageName: node
   linkType: hard
 
@@ -24620,7 +24606,7 @@ __metadata:
     "@eeacms/volto-embed-content": 2.0.0
     "@eeacms/volto-embed-static-content": 2.0.0
     "@eeacms/volto-globalsearch": 5.0.0
-    "@eeacms/volto-marine-policy": 3.0.10
+    "@eeacms/volto-marine-policy": 3.1.0
     "@eeacms/volto-object-widget": 10.0.0
     "@eeacms/volto-openlayers-map": 2.0.1
     "@eeacms/volto-plotlycharts": 15.0.0

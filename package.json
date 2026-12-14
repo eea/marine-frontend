@@ -104,7 +104,7 @@
     "@eeacms/volto-embed-content": "2.0.0",
     "@eeacms/volto-embed-static-content": "2.0.0",
     "@eeacms/volto-globalsearch": "5.0.0",
-    "@eeacms/volto-marine-policy": "3.0.10",
+    "@eeacms/volto-marine-policy": "3.1.0",
     "@eeacms/volto-object-widget": "10.0.0",
     "@eeacms/volto-openlayers-map": "2.0.1",
     "@eeacms/volto-plotlycharts": "15.0.0",
